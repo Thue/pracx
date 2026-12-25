@@ -519,7 +519,7 @@ private:
 			"Show unworked resource amounts on the city screen. Hold <SHIFT> to hide then, (or to see them if this option is diabled)."));
 		m_vpControls.push_back(new CCheckbox(hwnd, 11, "Mouse Over Tile Info", 8 + 1 * 342, 8 + 6 * 28, 250, 20, &m_pSettings->m_fMouseOverTileInfo,
 			"Update 'Info on Tile' without clicking when in View Mode (<V> key)."));
-		m_vpControls.push_back(new CCheckbox(hwnd, 13, "Upgrade Designs to New Reactor", 8 + 1 * 342, 8 + 7 * 28, 250, 20, &m_pSettings->m_fUpgradeDesigns,
+		m_vpControls.push_back(new CCheckbox(hwnd, 13, "Reactors Upgrade Designs", 8 + 1 * 342, 8 + 7 * 28, 250, 20, &m_pSettings->m_fUpgradeDesigns,
 			"Upgrade your unit designs when you discover a new reactor. When off, they stay as they are. Always on in network games."));
 
 		m_vpControls.push_back(new CButton(hwnd, OK_ID, "OK", 16, HEIGHT - 36, WIDTH / 2 - 32, 20));
