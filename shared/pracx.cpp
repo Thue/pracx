@@ -93,6 +93,7 @@
 #include <string>
 #include "terran.h"
 #include "PRACXSettings.h"
+#include "battlefog.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -2524,6 +2525,9 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 				memcpy((void*)m_astChanges[i].iAddress, &m_astChanges[i].uiNewValue, m_astChanges[i].iSize);
 		}
 		
+		if (m_ST.m_fHideBattlesInFog)
+			InstallBattleFogFix();
+
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)
 		{

@@ -609,6 +609,8 @@ bool CSettings::Load()
 
 	m_iListScrollDelta = ReadIniInt("ListScrollLines", m_iListScrollDelta, 50);
 
+	m_fHideBattlesInFog = ReadIniInt("HideBattlesInFog", m_fHideBattlesInFog, 1);
+
 	m_fZoomedDetails = ReadIniInt("ZoomedOutShowDetails", m_fZoomedDetails, 1);
 
 	m_szMoviePlayerCommand = ReadIniString("MoviePlayerCommand", m_szMoviePlayerCommand);
@@ -633,6 +635,8 @@ void CSettings::Save()
 	WriteIniInt("ShowUnworkedCityResources", m_fShowUnworkedCityResources, DEFAULT_SHOW_UNWORKED);
 
 	WriteIniInt("ListScrollLines", m_iListScrollDelta, DEFAULT_LIST_SCROLL_DELTA);
+
+	WriteIniInt("HideBattlesInFog", m_fHideBattlesInFog, DEFAULT_HIDE_BATTLES_IN_FOG);
 
 	WriteIniInt("ZoomedOutShowDetails", m_fZoomedDetails, DEFAULT_ZOOMED_DETAILS);
 

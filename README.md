@@ -64,11 +64,14 @@ ScrollArea=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
 ListScrollLines=<DEFAULT>
+HideBattlesInFog=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>
 MoviePlayerCommand=test.bat
 ScreenWidth=<DEFAULT>
 ScreenHeight=<DEFAULT>
 ```
+
+`HideBattlesInFog` (default 1) is only available in the file, and requires a restart. It hides battles between other factions inside the fog of war. The original Alien Crossfire always shows attacks on a fungal tower that you have seen once.
 
 ## Troubleshooting
 
