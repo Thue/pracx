@@ -4,7 +4,7 @@
 #include <fstream>
 #include <stdio.h>
 
-#define APPVERSION "1.06"
+#define APPVERSION "1.11-thue.1"
 #define	APPNAME		"PRACX"
 
 #define DEFAULT_LIST_SCROLL_DELTA		1

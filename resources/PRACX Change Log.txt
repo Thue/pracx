@@ -1,6 +1,26 @@
 PRACX Change Log
 ================
 
+v1.11-thue.1 (12/25/2026)
+==================
+Fixes:
+* The game no longer hangs when the pointer is at the top or bottom edge of the map, for example while dragging a goto path.
+* Goto: ships no longer leave in the wrong direction around the world, and units no longer go back and forth. This also affects computer players. A goto order that still goes in circles is cancelled.
+* "Keep moving?" is only asked after 160 steps, not 32.
+* Edge scrolling stops when the mouse hasn't moved for 1.5 seconds, so the map stays put if the pointer leaves for another monitor.
+* Battles between other factions in the fog of war are no longer shown, like attacks on a fungal tower seen once.
+* The base window no longer shows superdrones that aren't there.
+* The list of facilities in the base window can be scrolled by dragging and with the mouse wheel, and the wheel works in dialogs over the map.
+* No repeated warning when more formers join the same work.
+* The map stays where it is when a base window is closed.
+* Fixed a crash when the pointer was over a supply crawler on a solar collector next to an echelon mirror.
+Features:
+* The design workshop shows all designs in a panel, with how many are in use and in production. Right-click to manage them. Needs a screen at least about 1300 pixels wide.
+* Switch production from one unit design to another in all bases, with the game's normal retooling penalty.
+* Setting to turn off the popups about forest and kelp growth.
+* Setting to stop new reactors from changing the unit designs.
+--Thue
+
 v1.11 (03/10/2018)
 ==================
 * Feature: pracxpatch now patches terranx_mod.exe (induktio's Thinker Mod binary) if present

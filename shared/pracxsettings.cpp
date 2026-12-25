@@ -497,7 +497,7 @@ private:
 	{
 		m_hwnd = hwnd;
 
-		m_vpControls.push_back(new CLabel(hwnd, 0, APPNAME "  v" APPVERSION " Preferences", (WIDTH - 200) / 2, 8, 200, 20, SS_CENTER));
+		m_vpControls.push_back(new CLabel(hwnd, 0, APPNAME "  v" APPVERSION " Preferences", (WIDTH - 300) / 2, 8, 300, 20, SS_CENTER));
 
 		m_vpControls.push_back(new CTrackResolution(hwnd, 3, "Resolution", MKPOS(0, 2), &m_pSettings->m_ptNewScreenSize, 
 			"Full screen resolution.  Change requires restart to take effect."));

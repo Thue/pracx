@@ -8,8 +8,8 @@
 
 !define APP_NAME "PRACX"
 #!define WEB_SITE "http://www.civgaming.net/forums/"
-!define VERSION "01.11.00.00"
-!define VERSION_SHRT "1.11"
+!define VERSION "01.11.00.01"
+!define VERSION_SHRT "1.11-thue.1"
 !define REG_ROOT "HKLM"
 !define REG_APP_PATH "Software\Microsoft\DirectPlay\Applications"
 #!define REG_GOG_PATH "Software\GOG.com"

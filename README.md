@@ -1,5 +1,7 @@
 # PlotinusRedux's GUI improvements and renderer for SMACX
 
+**This is Thue's version of PRACX**, with more fixes and features. Download the installer from [its releases page](https://github.com/Thue/pracx/releases), which also lists what's different. The original is [DrazharLn/pracx](https://github.com/DrazharLn/pracx).
+
 PRACX was written by PlotinusRedux and is maintained by DrazharLn, both of [alphacentauri2.info](http://alphacentauri2.info) ([forum thread](http://alphacentauri2.info/index.php?topic=14308.0)). PRACX is permissively licensed free software.
 
 PRACX implements these improvements to the UI:
@@ -36,7 +38,7 @@ PRACX is a patch for the Windows version of the game, but it runs fine under Win
 
 You must install this over a version of the .exe that has had the DRM removed. Any of the [unofficial patches](http://alphacentauri2.info/wiki/Installation#Improving_your_game) will do.
 
-Download the latest installer from the [releases page](https://github.com/DrazharLn/pracx/releases). You'll want `PRACX.v1.11.exe` or something similar. Running the installer puts our `.dll`s in your SMAC folder, patches SMAC's binary to use them and re-enables <kdb>alt</kbd>+<kbd>tab</kbd> if it has been disabled (as it is by the GOG installer).
+Download the latest installer from the [releases page](https://github.com/Thue/pracx/releases). You'll want `PRACX.v1.11-thue.1.exe` or something similar. Running the installer puts our `.dll`s in your SMAC folder, patches SMAC's binary to use them and re-enables <kdb>alt</kbd>+<kbd>tab</kbd> if it has been disabled (as it is by the GOG installer).
 
 The installer makes backups of files it replaces in `_backup_v{version number}`.
 
