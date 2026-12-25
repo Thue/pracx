@@ -93,6 +93,7 @@
 #include <string>
 #include "terran.h"
 #include "PRACXSettings.h"
+#include "listscrolling.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -1168,8 +1169,7 @@ LRESULT __stdcall PRACXWinProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
 		bool fUp = (iDelta >= 0);
 		iDelta = labs(iDelta);
 
-		// TODO: Fix #5. Check for more dialogue boxes before allowing zooming.
-		if (IsMapShowing() && *m_pAC->piMaxTileX)
+		if (IsMapShowing() && *m_pAC->piMaxTileX && !IsDialogActive())
 		{
 			int iZoomType = (fUp) ? 515 : 516;
 
@@ -1182,6 +1182,9 @@ LRESULT __stdcall PRACXWinProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
 		{
 			int iKey = (fUp) ? VK_UP : VK_DOWN;
 			iDelta *= m_ST.m_iListScrollDelta;
+
+			if (IsCityShowing() && ScrollFacilities((fUp) ? -iDelta : iDelta))
+				return 0;
 
 			for (int i = 0; i < iDelta; i++)
 			{
@@ -2524,6 +2527,8 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 				memcpy((void*)m_astChanges[i].iAddress, &m_astChanges[i].uiNewValue, m_astChanges[i].iSize);
 		}
 		
+		InstallListScrollingFix();
+
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)
 		{
