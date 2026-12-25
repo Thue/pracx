@@ -64,6 +64,7 @@ ScrollArea=<DEFAULT>
 ScrollIdleStop=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
+ForestKelpPopups=<DEFAULT>
 ListScrollLines=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>
 FixPathfinding=<DEFAULT>

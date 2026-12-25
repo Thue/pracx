@@ -2330,6 +2330,39 @@ int __stdcall PRACXMainMenuUpdateVisible(CMainMenu *This, int a2)
 
 THISCALL_THUNK(PRACXMainMenuUpdateVisible, PRACXMainMenuUpdateVisible_Thunk)
 
+// The game calls these two when a forest or kelp farm spreads near one of the player's bases.
+typedef int(__thiscall *CENTER_ON_TILE_F)(void* This, int iTileX, int iTileY);
+typedef int(__cdecl *SHOW_MESSAGE_F)(char* pszLabel, char* pszImage, int iFaction);
+
+// Moves the map to the tile if it's off screen. Returns 0 if the map didn't move, and then the
+// game redraws the tile itself.
+int __fastcall PRACXGrowthCenterOnTile(void* This, void*, int iTileX, int iTileY)
+{
+	if (!m_ST.m_fGrowthPopups)
+		return 0;
+
+	return ((CENTER_ON_TILE_F)_cx(0x00477B60, 0x0046B310))(This, iTileX, iTileY);
+}
+
+// Writes to the message log, and then shows a popup if the "stop for" flag is set. Clear the flag
+// during the call to only get the log message.
+int __cdecl PRACXGrowthMessage(char* pszLabel, char* pszImage, int iFaction)
+{
+	const DWORD STOP_FOR_EVENTS = 0x20000;
+	DWORD* pdwWarnings = (DWORD*)_cx(0x00959FA0, 0x009A6498);
+	DWORD dwStop = *pdwWarnings & STOP_FOR_EVENTS;
+
+	if (!m_ST.m_fGrowthPopups)
+		*pdwWarnings &= ~STOP_FOR_EVENTS;
+
+	int iRet = ((SHOW_MESSAGE_F)_cx(0x00408B10, 0x00405140))(pszLabel, pszImage, iFaction);
+
+	if (!m_ST.m_fGrowthPopups)
+		*pdwWarnings |= dwStop;
+
+	return iRet;
+}
+
 // Unload this library.
 _declspec(naked) void PRACXFreeLib(void)
 {
@@ -2398,6 +2431,9 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 	// Near call/jmp overrides--calc the offset of function from Address + 4
 	// and write that to Address
 	PRACXHOOK_T m_astHooks[] = {
+		{ _cx(0x00537B2B, 0x00522505), PRACXGrowthCenterOnTile },
+		{ _cx(0x00537B6D, 0x00522545), PRACXGrowthMessage }, // KELPGROWS
+		{ _cx(0x00537B7E, 0x00522556), PRACXGrowthMessage }, // FORESTGROWS
 		{ _cx(0x00661799, 0x00646D79), PRACXWinMain },
 		{ _cx(0x0060900C, 0x005F018C), PRACXWindowBitBlt },
 		{ _cx(0x00476DFA, 0x0046A5AA), PRACXZoomProcessing_Thunk },
