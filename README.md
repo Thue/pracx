@@ -65,6 +65,7 @@ ScrollIdleStop=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
 ForestKelpPopups=<DEFAULT>
+UpgradeDesignsToNewReactor=<DEFAULT>
 ListScrollLines=<DEFAULT>
 HideBattlesInFog=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>

@@ -96,6 +96,7 @@
 #include "pathfinding.h"
 #include "battlefog.h"
 #include "citizenrow.h"
+#include "reactordesigns.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -2591,6 +2592,7 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 		if (m_ST.m_fHideBattlesInFog)
 			InstallBattleFogFix();
 		InstallCitizenRowFix();
+		InstallReactorDesignSetting(&m_ST.m_fUpgradeDesigns);
 
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)
