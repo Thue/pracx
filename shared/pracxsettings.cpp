@@ -613,6 +613,8 @@ bool CSettings::Load()
 
 	m_iListScrollDelta = ReadIniInt("ListScrollLines", m_iListScrollDelta, 50);
 
+	m_fHideBattlesInFog = ReadIniInt("HideBattlesInFog", m_fHideBattlesInFog, 1);
+
 	m_fZoomedDetails = ReadIniInt("ZoomedOutShowDetails", m_fZoomedDetails, 1);
 
 	m_fFixPathfinding = ReadIniInt("FixPathfinding", m_fFixPathfinding, 1);
@@ -644,6 +646,8 @@ void CSettings::Save()
 	WriteIniInt("ForestKelpPopups", m_fGrowthPopups, DEFAULT_GROWTH_POPUPS);
 
 	WriteIniInt("ListScrollLines", m_iListScrollDelta, DEFAULT_LIST_SCROLL_DELTA);
+
+	WriteIniInt("HideBattlesInFog", m_fHideBattlesInFog, DEFAULT_HIDE_BATTLES_IN_FOG);
 
 	WriteIniInt("ZoomedOutShowDetails", m_fZoomedDetails, DEFAULT_ZOOMED_DETAILS);
 

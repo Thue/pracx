@@ -94,6 +94,7 @@
 #include "terran.h"
 #include "PRACXSettings.h"
 #include "pathfinding.h"
+#include "battlefog.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -2586,6 +2587,8 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 		}
 		
 		InstallPathfindingFixes(!!m_ST.m_fFixPathfinding, m_ST.m_iKeepMovingSteps, !!m_ST.m_fStopGotoLoops);
+		if (m_ST.m_fHideBattlesInFog)
+			InstallBattleFogFix();
 
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)

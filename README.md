@@ -66,6 +66,7 @@ MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
 ForestKelpPopups=<DEFAULT>
 ListScrollLines=<DEFAULT>
+HideBattlesInFog=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>
 FixPathfinding=<DEFAULT>
 KeepMovingSteps=<DEFAULT>
@@ -82,6 +83,8 @@ These settings are only available in the file, and require a restart:
 - `StopGotoLoops` (default 1): cancel a goto order if the unit visits the same tile three times in one go.
 
 `ScrollIdleStop` is only available in the file, and requires a restart. Edge scrolling stops when the mouse hasn't moved for this many milliseconds (default 1500, 0 to never stop). This prevents endless scrolling when the pointer has left for another monitor, but a virtual machine or Wayland still reports it at the edge.
+
+`HideBattlesInFog` (default 1) is only available in the file, and requires a restart. It hides battles between other factions inside the fog of war. The original Alien Crossfire always shows attacks on a fungal tower that you have seen once.
 
 ## Troubleshooting
 
