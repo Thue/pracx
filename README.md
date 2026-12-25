@@ -63,6 +63,7 @@ ScrollMax=<DEFAULT>
 ScrollArea=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
+DesignListPanel=<DEFAULT>
 ListScrollLines=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>
 MoviePlayerCommand=test.bat

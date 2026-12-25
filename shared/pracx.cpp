@@ -93,6 +93,7 @@
 #include <string>
 #include "terran.h"
 #include "PRACXSettings.h"
+#include "designlist.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -1168,6 +1169,9 @@ LRESULT __stdcall PRACXWinProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
 		bool fUp = (iDelta >= 0);
 		iDelta = labs(iDelta);
 
+		if (DesignListWheel((fUp) ? -iDelta : iDelta))
+			return 0;
+
 		// TODO: Fix #5. Check for more dialogue boxes before allowing zooming.
 		if (IsMapShowing() && *m_pAC->piMaxTileX)
 		{
@@ -1202,6 +1206,8 @@ LRESULT __stdcall PRACXWinProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
 			SetMinimised(false);
 		iRet = DefWindowProc(hwnd, msg, wParam, lParam);
 	}
+	else if (DesignListKey(msg, wParam))
+		iRet = 0;
 	// Toggle windowed/fullscreen on alt-enter
 	else if ((msg == WM_KEYDOWN && LOWORD(wParam) == VK_RETURN) && GetAsyncKeyState(VK_MENU) < 0)
 	{
@@ -1285,7 +1291,9 @@ LRESULT __stdcall PRACXWinProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
 			pps->x = (SHORT)p.x;
 		}
 
-		if (!IsMapShowing() || !fHasFocus)
+		if (DesignListMouse(msg, wParam, p))
+			iRet = 0;
+		else if (!IsMapShowing() || !fHasFocus)
 		{
 			m_fRightButtonDown = false;
 			m_fScrollDragging = false;
@@ -2524,6 +2532,8 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 				memcpy((void*)m_astChanges[i].iAddress, &m_astChanges[i].uiNewValue, m_astChanges[i].iSize);
 		}
 		
+		InstallDesignList(&m_ST.m_fDesignList);
+
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)
 		{
