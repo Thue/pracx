@@ -2,6 +2,8 @@
 
 **This is Thue's version of PRACX**, with more fixes and features. Download the installer from [its releases page](https://github.com/Thue/pracx/releases), which also lists what's different. The original is [DrazharLn/pracx](https://github.com/DrazharLn/pracx).
 
+**Note:** the new code in this version has not been playtested yet. The changes were tested one by one, but nobody has played a full game with them.
+
 PRACX was written by PlotinusRedux and is maintained by DrazharLn, both of [alphacentauri2.info](http://alphacentauri2.info) ([forum thread](http://alphacentauri2.info/index.php?topic=14308.0)). PRACX is permissively licensed free software.
 
 PRACX implements these improvements to the UI:
