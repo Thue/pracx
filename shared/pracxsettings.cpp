@@ -521,7 +521,7 @@ private:
 			"Update 'Info on Tile' without clicking when in View Mode (<V> key)."));
 		m_vpControls.push_back(new CCheckbox(hwnd, 12, "Forest and Kelp Growth Popups", 8 + 1 * 342, 8 + 7 * 28, 250, 20, &m_pSettings->m_fGrowthPopups,
 			"Show a popup when forest or kelp expands near a base. When off, it's only written to the message log."));
-		m_vpControls.push_back(new CCheckbox(hwnd, 13, "Upgrade Designs to New Reactor", 8 + 1 * 342, 8 + 8 * 28, 250, 20, &m_pSettings->m_fUpgradeDesigns,
+		m_vpControls.push_back(new CCheckbox(hwnd, 13, "Reactors Upgrade Designs", 8 + 1 * 342, 8 + 8 * 28, 250, 20, &m_pSettings->m_fUpgradeDesigns,
 			"Upgrade your unit designs when you discover a new reactor. When off, they stay as they are. Always on in network games."));
 
 		m_vpControls.push_back(new CButton(hwnd, OK_ID, "OK", 16, HEIGHT - 36, WIDTH / 2 - 32, 20));
