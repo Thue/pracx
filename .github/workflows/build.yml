@@ -1,0 +1,25 @@
+# Builds prac.dll, prax.dll and pracxpatch.exe. Download them from the run's "Artifacts" section.
+name: build
+on:
+  push:
+    branches: [thue-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      # The projects ask for v141_xp, which the runner doesn't have. The result needs a newer Windows than XP.
+      - run: msbuild pracx.sln /v:m /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0
+      - run: Get-FileHash -Algorithm MD5 bin/*.dll, bin/*.exe | Format-Table Hash, Path
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pracx
+          path: |
+            bin/*.dll
+            bin/*.exe
+          if-no-files-found: error
