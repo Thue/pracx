@@ -12,12 +12,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "designlist.h"
-
-#ifdef _SMAC
-#define _cx(smac, smacx) ((smac))
-#else
-#define _cx(smac, smacx) ((smacx))
-#endif
+#include "unitdesigns.h"
+#include "switchproduction.h"
 
 // The design workshop, and offsets in it. They are the same in both games.
 #define WORKSHOP				_cx(0x0073E238, 0x0071F2B0)
@@ -41,6 +37,7 @@
 #define ACTION_RENAME			5
 #define ACTION_OBSOLETE			6
 #define ACTION_UPGRADE			7
+#define ACTION_SWITCH			100 // Not one of the workshop's
 
 // The window at the bottom of the screen, which has the strip.
 #define CONSOLE					_cx(0x007CB7C0, 0x007AE820)
@@ -71,41 +68,8 @@
 #define UNIT_SCALE				(*(int*)_cx(0x006B0114, 0x00691E6C))
 #define UNIT_SCALE_DIVISOR		(*(int*)_cx(0x006B0118, 0x00691E70))
 
-// The designs. The first 64 are built into the game, and then there are 64 for each faction.
-#pragma pack(push, 1)
-struct CDesign
-{
-	char szName[32];
-	int iAbilities;
-	BYTE cChassis;
-	BYTE cWeapon;
-	BYTE cArmour;
-	BYTE cReactor;
-	BYTE field_28;
-	BYTE cCost;
-	BYTE cPlan;
-	BYTE field_2B;
-	BYTE cObsoleteFactions; // One bit for each faction
-	BYTE field_2D[3];
-	short sFlags;
-	short sTech;
-};
-#pragma pack(pop)
-
-#define DESIGNS					((CDesign*)_cx(0x009B01E8, 0x009AB868))
-#define DESIGN_ACTIVE			1
-#define DESIGN_CUSTOM_NAME		2
-#define DESIGN_PROTOTYPED		4
-
-#define SLOTS					64
 #define SLOT_HIDDEN				15 // The workshop never shows this one.
 #define SLOT_SCRATCH			63 // The workshop uses this for the design being edited.
-
-#define WEAPON_ATTACK(iWeapon)	(*(signed char*)(_cx(0x009B6FB0, 0x0094AE68) + (iWeapon) * 16))
-#define UNITS_IN_USE(iFaction, iDesign) \
-	(*(BYTE*)(_cx(0x0095D9FC, 0x0096D238) + (iFaction) * _cx(0x20BC, 0x20CC) + (iDesign)))
-#define UNITS_IN_PRODUCTION(iFaction, iDesign) \
-	(*(BYTE*)(_cx(0x0095DBFC, 0x0096D438) + (iFaction) * _cx(0x20BC, 0x20CC) + (iDesign)))
 
 // The list of designs, as sorted by the last call of one of the two functions
 #define SORTED_COUNT			(*(int*)_cx(0x0094F7A0, 0x00945B40))
@@ -218,7 +182,7 @@ static const MODEL_LOAD_F pfncLoadModel = (MODEL_LOAD_F)_cx(0x004D8400, 0x004C1D
 #define ITEM_MENU				-10 // Minus the menu item's index
 
 #define MAX_ITEMS				(2 * SLOTS + 1)
-#define MAX_MENU_ITEMS			4
+#define MAX_MENU_ITEMS			5
 
 struct CMenuItem
 {
@@ -264,6 +228,10 @@ static CMenuItem m_astMenu[MAX_MENU_ITEMS];
 static int m_iMenuItems = 0; // The menu is open if there are any.
 static int m_iMenuDesign = 0;
 static RECT m_rMenu;
+
+// The design to replace in the build queues, while the player chooses the design to replace it with.
+// Otherwise ITEM_NONE.
+static int m_iSwitchFrom = ITEM_NONE;
 
 static void* Canvas(void* pWindow)
 {
@@ -602,9 +570,20 @@ static void __fastcall DrawPanel(void* pThis, void*)
 	InflateRect(&r, -6, -6);
 	pfncBox(pCanvas, &r, STYLE_FRAME);
 
-	DrawLine(pCanvas, "UNIT DESIGNS", MakeRect(0, 8, rAll.right, TITLE_HEIGHT - 8), m_acFontTitle, COLOR_TEXT);
-	DrawLine(pCanvas, "Click: open in workshop     Right-click: manage",
-		MakeRect(0, rAll.bottom - FOOTER_HEIGHT + 4, rAll.right, 14), m_acFontText, COLOR_TEXT);
+	const char* pszTitle = "UNIT DESIGNS";
+	const char* pszHelp = "Click: open in workshop     Right-click: manage";
+	int iColor = COLOR_TEXT;
+	char szHelp[128];
+
+	if (m_iSwitchFrom != ITEM_NONE)
+	{
+		sprintf_s(szHelp, "Click: build this instead of %.32s     Right-click: cancel", DESIGNS[m_iSwitchFrom].szName);
+		pszTitle = "SWITCH PRODUCTION TO...";
+		pszHelp = szHelp;
+		iColor = COLOR_HIGHLIGHT;
+	}
+	DrawLine(pCanvas, pszTitle, MakeRect(0, 8, rAll.right, TITLE_HEIGHT - 8), m_acFontTitle, iColor);
+	DrawLine(pCanvas, pszHelp, MakeRect(0, rAll.bottom - FOOTER_HEIGHT + 4, rAll.right, 14), m_acFontText, iColor);
 
 	for (int i = 0; i < m_iItems; i++)
 		DrawTile(pCanvas, i);
@@ -813,6 +792,7 @@ static void __fastcall ShowWorkshop(void* pThis, void*, int iFlags)
 {
 	m_iHover = ITEM_NONE;
 	m_iMenuItems = 0;
+	m_iSwitchFrom = ITEM_NONE;
 	m_fPressed = false;
 	m_iScroll = 0;
 	m_iMinHeight = 0;
@@ -908,6 +888,15 @@ static void SetHover(int iItem)
 	}
 }
 
+static void SetSwitchFrom(int iDesign)
+{
+	if (iDesign == m_iSwitchFrom)
+		return;
+
+	m_iSwitchFrom = iDesign;
+	CallAction(m_acPanel, VTABLE_REDRAW);
+}
+
 static void CloseMenu()
 {
 	if (!IsMenuOpen())
@@ -936,6 +925,8 @@ static void OpenMenu(int iDesign, POINT pt)
 	if (fOwn)
 		AddMenuItem("Rename...", ACTION_RENAME);
 	AddMenuItem("Upgrade all units...", ACTION_UPGRADE);
+	if (CanSwitchProduction(WORKSHOP_FACTION, iDesign))
+		AddMenuItem("Switch production to...", ACTION_SWITCH);
 	AddMenuItem(IsObsolete(iDesign) ? "Mark as not obsolete" : "Mark as obsolete", ACTION_OBSOLETE);
 	if (fOwn)
 		AddMenuItem("Retire design...", ACTION_RETIRE);
@@ -999,6 +990,20 @@ static void DoMenuAction(int iAction, int iDesign)
 
 static void Click(int iItem)
 {
+	if (m_iSwitchFrom != ITEM_NONE && iItem != ITEM_OBSOLETE_BAR)
+	{
+		int iFrom = m_iSwitchFrom;
+
+		// Obsolete designs can't be built.
+		if (iItem < 0 || iItem == iFrom || IsObsolete(iItem))
+			return;
+
+		SetSwitchFrom(ITEM_NONE);
+		OfferToSwitchProduction(WORKSHOP_FACTION, iFrom, iItem, true);
+		UpdatePanel();
+		return;
+	}
+
 	if (iItem == ITEM_OBSOLETE_BAR)
 	{
 		m_fShowObsolete = !m_fShowObsolete;
@@ -1071,6 +1076,7 @@ bool DesignListMouse(UINT uiMsg, WPARAM wParam, POINT pt)
 		if (!fInside)
 		{
 			CloseMenu();
+			SetSwitchFrom(ITEM_NONE);
 			return false;
 		}
 		m_fPressed = true;
@@ -1096,9 +1102,13 @@ bool DesignListMouse(UINT uiMsg, WPARAM wParam, POINT pt)
 			int iAction = (fChosen) ? m_astMenu[i].iAction : 0;
 
 			CloseMenu();
-			if (fChosen)
+			if (fChosen && iAction == ACTION_SWITCH)
+				SetSwitchFrom(m_iMenuDesign);
+			else if (fChosen)
 				DoMenuAction(iAction, m_iMenuDesign);
 		}
+		else if (uiMsg == WM_RBUTTONUP && m_iSwitchFrom != ITEM_NONE)
+			SetSwitchFrom(ITEM_NONE);
 		else if (iItem == m_iPressed)
 		{
 			if (uiMsg == WM_LBUTTONUP)
@@ -1128,12 +1138,13 @@ bool DesignListWheel(int iLines)
 
 bool DesignListKey(UINT uiMsg, WPARAM wParam)
 {
-	if (!IsInputForPanel() || !IsMenuOpen())
+	if (!IsInputForPanel() || (!IsMenuOpen() && m_iSwitchFrom == ITEM_NONE))
 		return false;
 
 	if (uiMsg == WM_KEYDOWN && wParam == VK_ESCAPE)
 	{
 		CloseMenu();
+		SetSwitchFrom(ITEM_NONE);
 		return true;
 	}
 

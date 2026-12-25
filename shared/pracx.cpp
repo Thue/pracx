@@ -100,6 +100,7 @@
 #include "listscrolling.h"
 #include "helpformers.h"
 #include "designlist.h"
+#include "switchproduction.h"
 #include "wm2str.cpp"
 
 // _cx macro used to express information particular to smaC or smaX. If _SMAC
@@ -2609,6 +2610,7 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 		InstallListScrollingFix();
 		InstallHelpFormersFix();
 		InstallDesignList(&m_ST.m_fDesignList);
+		InstallProductionSwitching();
 
 		// Overwrite some constants related to ZoomDistance.
 		if (m_ST.m_fZoomedDetails)
