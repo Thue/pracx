@@ -104,6 +104,8 @@ struct CDesign
 #define WEAPON_ATTACK(iWeapon)	(*(signed char*)(_cx(0x009B6FB0, 0x0094AE68) + (iWeapon) * 16))
 #define UNITS_IN_USE(iFaction, iDesign) \
 	(*(BYTE*)(_cx(0x0095D9FC, 0x0096D238) + (iFaction) * _cx(0x20BC, 0x20CC) + (iDesign)))
+#define UNITS_IN_PRODUCTION(iFaction, iDesign) \
+	(*(BYTE*)(_cx(0x0095DBFC, 0x0096D438) + (iFaction) * _cx(0x20BC, 0x20CC) + (iDesign)))
 
 // The list of designs, as sorted by the last call of one of the two functions
 #define SORTED_COUNT			(*(int*)_cx(0x0094F7A0, 0x00945B40))
@@ -537,16 +539,24 @@ static void DrawTile(void* pCanvas, int iItem)
 		pfncWrappedText(pCanvas, pDesign->szName, &rText);
 
 		int iInUse = UNITS_IN_USE(WORKSHOP_FACTION, iDesign);
-		if (iInUse)
-			sprintf_s(szText, "cost %d, %d in use", pDesign->cCost * WORKSHOP_COST_FACTOR, iInUse);
+		int iInProduction = UNITS_IN_PRODUCTION(WORKSHOP_FACTION, iDesign);
+		if (iInUse && iInProduction)
+			sprintf_s(szText, (iInUse < 100) ? "%d in use, %d in production" : "%d in use, %d in prod.",
+				iInUse, iInProduction);
+		else if (iInProduction)
+			sprintf_s(szText, "%d in production", iInProduction);
+		else if (iInUse)
+			sprintf_s(szText, "%d in use", iInUse);
 		else
-			sprintf_s(szText, "cost %d", pDesign->cCost * WORKSHOP_COST_FACTOR);
+			sprintf_s(szText, "not in use");
 		rText.bottom = r.bottom - 13;
 		rText.top = rText.bottom - 12;
 		DrawLine(pCanvas, szText, rText, m_acFontText, COLOR_TEXT);
 
 		szText[0] = 0;
 		pfncAddStrength(szText, iDesign);
+		sprintf_s(szText + strlen(szText), sizeof(szText) - strlen(szText), ", cost %d",
+			pDesign->cCost * WORKSHOP_COST_FACTOR);
 		rText.bottom = r.bottom - 2;
 		rText.top = rText.bottom - 12;
 		DrawLine(pCanvas, szText, rText, m_acFontText, COLOR_TEXT);
@@ -759,6 +769,7 @@ static unsigned int Checksum()
 		for (int j = 0; j < sizeof(CDesign); j++)
 			uiSum = uiSum * 31 + pcDesign[j];
 		uiSum = uiSum * 31 + UNITS_IN_USE(WORKSHOP_FACTION, iDesign);
+		uiSum = uiSum * 31 + UNITS_IN_PRODUCTION(WORKSHOP_FACTION, iDesign);
 	}
 
 	return uiSum;
