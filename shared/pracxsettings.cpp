@@ -611,6 +611,11 @@ bool CSettings::Load()
 
 	m_fZoomedDetails = ReadIniInt("ZoomedOutShowDetails", m_fZoomedDetails, 1);
 
+	m_fFixPathfinding = ReadIniInt("FixPathfinding", m_fFixPathfinding, 1);
+	// SMAC counts the steps in a byte, and adds up to 9 at a time.
+	m_iKeepMovingSteps = ReadIniInt("KeepMovingSteps", m_iKeepMovingSteps, 240, 1);
+	m_fStopGotoLoops = ReadIniInt("StopGotoLoops", m_fStopGotoLoops, 1);
+
 	m_szMoviePlayerCommand = ReadIniString("MoviePlayerCommand", m_szMoviePlayerCommand);
 
 	return true;
@@ -635,6 +640,10 @@ void CSettings::Save()
 	WriteIniInt("ListScrollLines", m_iListScrollDelta, DEFAULT_LIST_SCROLL_DELTA);
 
 	WriteIniInt("ZoomedOutShowDetails", m_fZoomedDetails, DEFAULT_ZOOMED_DETAILS);
+
+	WriteIniInt("FixPathfinding", m_fFixPathfinding, DEFAULT_FIX_PATHFINDING);
+	WriteIniInt("KeepMovingSteps", m_iKeepMovingSteps, DEFAULT_KEEP_MOVING_STEPS);
+	WriteIniInt("StopGotoLoops", m_fStopGotoLoops, DEFAULT_STOP_GOTO_LOOPS);
 
 	WriteIniString("MoviePlayerCommand", m_szMoviePlayerCommand, DEFAULT_MOVIE_PLAYER_COMMAND);
 

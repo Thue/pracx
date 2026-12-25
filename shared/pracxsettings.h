@@ -15,6 +15,9 @@
 #define DEFAULT_ZOOMED_DETAILS			1
 #define DEFAULT_MOUSE_OVER_TILE_INFO	1
 #define DEFAULT_SHOW_UNWORKED			1
+#define DEFAULT_FIX_PATHFINDING			1
+#define DEFAULT_KEEP_MOVING_STEPS		160
+#define DEFAULT_STOP_GOTO_LOOPS			1
 
 using namespace std;
 
@@ -44,6 +47,9 @@ public:
 	int m_fShowUnworkedCityResources = DEFAULT_SHOW_UNWORKED;
 	int m_iScrollMin = DEFAULT_SCROLL_MIN;
 	int m_iScrollMax = DEFAULT_SCROLL_MAX;
+	int m_fFixPathfinding = DEFAULT_FIX_PATHFINDING;
+	int m_iKeepMovingSteps = DEFAULT_KEEP_MOVING_STEPS;
+	int m_fStopGotoLoops = DEFAULT_STOP_GOTO_LOOPS;
 	int m_fDisabled = false;
 
 	POINT m_ptDefaultScreenSize;
