@@ -2440,7 +2440,7 @@ __declspec(dllexport) void __stdcall PRACXHook(HMODULE hLib)
 		{ _cx(0x00407080, 0x00403BE0), NULL, 0xE9, 1 }, // jmp for PRACXShowMovie
 		{ _cx(0x00522C24, 0x0050EBB5), NULL, 0xE8, 1 }, // for PRACXCheckScroll_Thunk
 		{ _cx(0x00522C29, 0x0050EBBA), "\xE9\x5F\x02\x00\x00", 0, 5 }, //jmp loc_522E8D, past loop
-		{ _cx(0x004207F6, 0x0041A5FB), "\xEB\x08", 0, 2 }, // Don't center the map on the active unit when a base window is closed
+		{ _cx(0x00529270, 0x00515400), NULL, 0xC3, 1 }, //ret--Don't center the map on the active unit when a base window is closed
 		{ _cx(0x004D5770, 0x004BF406), NULL, 0xC3, 1 }, //ret--Kill CMovie::~CMovie, which would re-init DX
 		{ _cx(0x00413BB0, 0x0040F53F), "\xE8", 0, 1 }, //call PRACXDrawCityRes_Thunk
 		{ _cx(0x00413BB5, 0x0040F544), "\x85\xD2\x90\x90\x90", 0, 5 },// test edx, edx, overwriting iWorkedTile test 
