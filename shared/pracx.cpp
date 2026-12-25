@@ -1005,6 +1005,8 @@ void __stdcall PRACXCheckScroll(void)
 	BOOL fLeftButtonDown = ( GetAsyncKeyState(VK_LBUTTON) < 0 );
 	double dx, dy;
 	static ULONGLONG ullDeactiveTimer = 0;
+	static POINT ptLastMouse = { -1, -1 };
+	static ULONGLONG ullLastMouseMove = 0;
 
 	if (m_fScrolling || ( !PRACXGetCursorPos(&p) && !(m_fScrollDragging && m_fRightButtonDown )))
 		return;
@@ -1031,6 +1033,17 @@ void __stdcall PRACXCheckScroll(void)
 		dy = 0;
 		fScrolled = false;
 
+		// When the pointer leaves for another monitor, a virtual machine or Wayland may keep
+		// reporting its last position. That looks like it's being held at the edge, so only
+		// scroll for a limited time without mouse movement.
+		if (p.x != ptLastMouse.x || p.y != ptLastMouse.y)
+		{
+			ptLastMouse = p;
+			ullLastMouseMove = ullNewTickCount;
+		}
+		bool fMouseIdle = m_ST.m_iScrollIdleStop > 0 &&
+			ullNewTickCount - ullLastMouseMove >= (ULONGLONG)m_ST.m_iScrollIdleStop;
+
 		if (m_fScrollDragging && m_fRightButtonDown)
 		{
 			dx = m_ptScrollDragPos.x - p.x;
@@ -1038,7 +1051,7 @@ void __stdcall PRACXCheckScroll(void)
 			memcpy(&m_ptScrollDragPos, &p, sizeof(POINT));
 			fScrolled = true;
 		}
-		else if (ullNewTickCount - ullDeactiveTimer > 100 && !m_fScrollDragging)
+		else if (ullNewTickCount - ullDeactiveTimer > 100 && !m_fScrollDragging && !fMouseIdle)
 		{
 			double dMin = (double)m_ST.m_iScrollMin;
 			double dMax = (double)m_ST.m_iScrollMax;

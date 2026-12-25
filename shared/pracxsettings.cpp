@@ -602,6 +602,7 @@ bool CSettings::Load()
 	m_iScrollMin = ReadIniInt("ScrollMin", m_iScrollMin, 50);
 	m_iScrollMax = ReadIniInt("ScrollMax", m_iScrollMax, 50, m_iScrollMin);
 	m_iScrollArea = ReadIniInt("ScrollArea", m_iScrollArea, 300);
+	m_iScrollIdleStop = ReadIniInt("ScrollIdleStop", m_iScrollIdleStop, 60000);
 
 	m_fMouseOverTileInfo = ReadIniInt("MouseOverTileInfo", m_fMouseOverTileInfo, 1);
 
@@ -627,6 +628,7 @@ void CSettings::Save()
 	WriteIniInt("ScrollMin", m_iScrollMin, DEFAULT_SCROLL_MIN);
 	WriteIniInt("ScrollMax", m_iScrollMax, DEFAULT_SCROLL_MAX);
 	WriteIniInt("ScrollArea", m_iScrollArea, DEFAULT_SCROLL_AREA);
+	WriteIniInt("ScrollIdleStop", m_iScrollIdleStop, DEFAULT_SCROLL_IDLE_STOP);
 
 	WriteIniInt("MouseOverTileInfo", m_fMouseOverTileInfo, DEFAULT_MOUSE_OVER_TILE_INFO);
 

@@ -61,6 +61,7 @@ ZoomLevels=<DEFAULT>
 ScrollMin=<DEFAULT>
 ScrollMax=<DEFAULT>
 ScrollArea=<DEFAULT>
+ScrollIdleStop=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
 ListScrollLines=<DEFAULT>
@@ -69,6 +70,8 @@ MoviePlayerCommand=test.bat
 ScreenWidth=<DEFAULT>
 ScreenHeight=<DEFAULT>
 ```
+
+`ScrollIdleStop` is only available in the file, and requires a restart. Edge scrolling stops when the mouse hasn't moved for this many milliseconds (default 1500, 0 to never stop). This prevents endless scrolling when the pointer has left for another monitor, but a virtual machine or Wayland still reports it at the edge.
 
 ## Troubleshooting
 
