@@ -12,6 +12,7 @@
 #define DEFAULT_SCROLL_AREA				40
 #define DEFAULT_SCROLL_MIN				1
 #define DEFAULT_SCROLL_MAX				20
+#define DEFAULT_SCROLL_IDLE_STOP		1500
 #define DEFAULT_ZOOMED_DETAILS			1
 #define DEFAULT_MOUSE_OVER_TILE_INFO	1
 #define DEFAULT_SHOW_UNWORKED			1
@@ -50,6 +51,7 @@ public:
 	int m_fFixPathfinding = DEFAULT_FIX_PATHFINDING;
 	int m_iKeepMovingSteps = DEFAULT_KEEP_MOVING_STEPS;
 	int m_fStopGotoLoops = DEFAULT_STOP_GOTO_LOOPS;
+	int m_iScrollIdleStop = DEFAULT_SCROLL_IDLE_STOP;
 	int m_fDisabled = false;
 
 	POINT m_ptDefaultScreenSize;

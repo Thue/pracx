@@ -61,6 +61,7 @@ ZoomLevels=<DEFAULT>
 ScrollMin=<DEFAULT>
 ScrollMax=<DEFAULT>
 ScrollArea=<DEFAULT>
+ScrollIdleStop=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
 ListScrollLines=<DEFAULT>
@@ -78,6 +79,8 @@ These settings are only available in the file, and require a restart:
 - `FixPathfinding` (default 1): fix bugs in the game's goto pathfinding that make units go back and forth, or leave in the wrong direction. This also affects computer players.
 - `KeepMovingSteps` (default 160, maximum 240): how far a unit moves in one go before the game asks "Keep moving?". The original game uses 32.
 - `StopGotoLoops` (default 1): cancel a goto order if the unit visits the same tile three times in one go.
+
+`ScrollIdleStop` is only available in the file, and requires a restart. Edge scrolling stops when the mouse hasn't moved for this many milliseconds (default 1500, 0 to never stop). This prevents endless scrolling when the pointer has left for another monitor, but a virtual machine or Wayland still reports it at the edge.
 
 ## Troubleshooting
 
