@@ -519,6 +519,8 @@ private:
 			"Show unworked resource amounts on the city screen. Hold <SHIFT> to hide then, (or to see them if this option is diabled)."));
 		m_vpControls.push_back(new CCheckbox(hwnd, 11, "Mouse Over Tile Info", 8 + 1 * 342, 8 + 6 * 28, 250, 20, &m_pSettings->m_fMouseOverTileInfo,
 			"Update 'Info on Tile' without clicking when in View Mode (<V> key)."));
+		m_vpControls.push_back(new CCheckbox(hwnd, 13, "Upgrade Designs to New Reactor", 8 + 1 * 342, 8 + 7 * 28, 250, 20, &m_pSettings->m_fUpgradeDesigns,
+			"Upgrade your unit designs when you discover a new reactor. When off, they stay as they are. Always on in network games."));
 
 		m_vpControls.push_back(new CButton(hwnd, OK_ID, "OK", 16, HEIGHT - 36, WIDTH / 2 - 32, 20));
 		m_vpControls.push_back(new CButton(hwnd, CANCEL_ID, "CANCEL", 16 + WIDTH / 2, HEIGHT - 36, WIDTH / 2 - 32, 20));
@@ -606,6 +608,7 @@ bool CSettings::Load()
 	m_fMouseOverTileInfo = ReadIniInt("MouseOverTileInfo", m_fMouseOverTileInfo, 1);
 
 	m_fShowUnworkedCityResources = ReadIniInt("ShowUnworkedCityResources", m_fShowUnworkedCityResources, 1);
+	m_fUpgradeDesigns = ReadIniInt("UpgradeDesignsToNewReactor", m_fUpgradeDesigns, 1);
 
 	m_iListScrollDelta = ReadIniInt("ListScrollLines", m_iListScrollDelta, 50);
 
@@ -631,6 +634,7 @@ void CSettings::Save()
 	WriteIniInt("MouseOverTileInfo", m_fMouseOverTileInfo, DEFAULT_MOUSE_OVER_TILE_INFO);
 
 	WriteIniInt("ShowUnworkedCityResources", m_fShowUnworkedCityResources, DEFAULT_SHOW_UNWORKED);
+	WriteIniInt("UpgradeDesignsToNewReactor", m_fUpgradeDesigns, DEFAULT_UPGRADE_DESIGNS);
 
 	WriteIniInt("ListScrollLines", m_iListScrollDelta, DEFAULT_LIST_SCROLL_DELTA);
 

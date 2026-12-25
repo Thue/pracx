@@ -63,6 +63,7 @@ ScrollMax=<DEFAULT>
 ScrollArea=<DEFAULT>
 MouseOverTileInfo=<DEFAULT>
 ShowUnworkedCityResources=<DEFAULT>
+UpgradeDesignsToNewReactor=<DEFAULT>
 ListScrollLines=<DEFAULT>
 ZoomedOutShowDetails=<DEFAULT>
 MoviePlayerCommand=test.bat
