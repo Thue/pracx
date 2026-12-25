@@ -15,6 +15,7 @@
 #define DEFAULT_ZOOMED_DETAILS			1
 #define DEFAULT_MOUSE_OVER_TILE_INFO	1
 #define DEFAULT_SHOW_UNWORKED			1
+#define DEFAULT_GROWTH_POPUPS			1
 
 using namespace std;
 
@@ -42,6 +43,7 @@ public:
 	int m_fZoomedDetails = DEFAULT_ZOOMED_DETAILS;
 	int m_fMouseOverTileInfo = DEFAULT_MOUSE_OVER_TILE_INFO;
 	int m_fShowUnworkedCityResources = DEFAULT_SHOW_UNWORKED;
+	int m_fGrowthPopups = DEFAULT_GROWTH_POPUPS;
 	int m_iScrollMin = DEFAULT_SCROLL_MIN;
 	int m_iScrollMax = DEFAULT_SCROLL_MAX;
 	int m_fDisabled = false;
